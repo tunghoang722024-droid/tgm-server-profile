@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<meta name="description" content="TGM Club — Minecraft Community Server">
+<title>TGM CLUB — Minecraft Server</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap');
+:root{--bg:#101014;--panel:#19191f;--panel2:#222229;--line:#303039;--text:#f4f3f7;--muted:#a6a5af;--accent:#c77bdf;--accent2:#8d70ef;--green:#56d68b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#392348 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:800 20px Orbitron,sans-serif;letter-spacing:2px}.logo span{color:var(--accent)}nav{display:flex;gap:24px;color:var(--muted);font-size:13px}nav a:hover{color:white}
+.pill{border:1px solid #56d68b55;background:#56d68b12;color:#9cf0bd;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:700}
+.hero{padding:74px 0 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+.kicker{font:700 11px Orbitron,sans-serif;letter-spacing:3px;color:#d7a0e9}.hero h1{font:800 clamp(40px,7vw,72px) Orbitron,sans-serif;line-height:1.05;letter-spacing:-2px;margin:16px 0}.hero h1 span{color:var(--accent);text-shadow:0 0 35px #c77bdf55}
+.lead{color:var(--muted);font-size:15px;line-height:1.8;max-width:580px}.buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.btn{border:1px solid var(--line);padding:13px 17px;border-radius:11px;font-size:13px;font-weight:800;transition:.2s}.btn.primary{background:linear-gradient(100deg,#a75dc5,#8067df);border:0;box-shadow:0 8px 28px #9e5ac544}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.serverbox{background:linear-gradient(145deg,#28202e,#19191f 65%);border:1px solid #c77bdf55;border-radius:22px;padding:23px;box-shadow:0 22px 70px #0008;position:relative;overflow:hidden}.serverbox:before{content:"";position:absolute;width:210px;height:210px;right:-75px;top:-80px;background:#bd72df33;filter:blur(65px)}
+.servericon{width:104px;height:104px;border-radius:25px;background:linear-gradient(145deg,#d17ce0,#5944a6);display:grid;place-items:center;margin:2px auto 17px;font:800 43px Orbitron,sans-serif;box-shadow:0 0 35px #b76bdc55;position:relative}.server-name{text-align:center;font:800 23px Orbitron,sans-serif}.server-sub{text-align:center;color:var(--muted);font-size:12px;margin-top:7px}
+.statusline{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:17px;color:#a5efbd;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.ipbox{margin-top:20px;background:#101014aa;border:1px solid var(--line);border-radius:12px;padding:13px}.iplabel{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:800;margin-bottom:7px}.iprow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;overflow-wrap:anywhere}.copy{border:0;border-radius:8px;background:#8d70ef;color:white;padding:8px 10px;font-weight:800;white-space:nowrap}
+section{padding:34px 0}.heading{font:800 21px Orbitron,sans-serif;margin:0 0 18px}.heading span{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#1d1d25,#17171d);border:1px solid var(--line);border-radius:16px;padding:20px}.emoji{font-size:25px}.card h3{font-size:14px;margin:12px 0 7px}.card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.versions{display:grid;grid-template-columns:1fr 1fr;gap:14px}.version{background:#1b1b22;border:1px solid var(--line);border-radius:15px;padding:19px}.version strong{display:block;font:700 14px Orbitron,sans-serif;margin-bottom:9px}.version code{display:block;color:#d8b2ed;font-size:13px;overflow-wrap:anywhere}.copyline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.copyline small{color:var(--muted)}
+.discord{background:linear-gradient(110deg,#29213a,#1b1b22);border:1px solid #b77bdc55;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.discord h3{margin:0 0 7px;font:700 17px Orbitron,sans-serif}.discord p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.discord .btn{background:#5865f2;border:0;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.serverbox{max-width:430px;width:100%;margin:auto}.grid{grid-template-columns:1fr}.versions{grid-template-columns:1fr}.discord{align-items:flex-start;flex-direction:column}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="logo" href="#">TGM <span>CLUB</span></a>
+ <nav><a href="#about">Giới thiệu</a><a href="#join">Tham gia</a><a href="#community">Cộng đồng</a></nav>
+ <div class="pill">● MINECRAFT COMMUNITY</div>
+</header>
+<main>
+<div class="hero">
+ <div>
+  <div class="kicker">YOUR WORLD. YOUR COMMUNITY.</div>
+  <h1>WELCOME TO<br><span>TGM CLUB.</span></h1>
+  <p class="lead">Chào mừng bạn đến với TGM Club — cộng đồng Minecraft dành cho những người thích khám phá, sinh tồn, sáng tạo và kết nối bạn bè. Vào server và tạo nên hành trình của riêng bạn!</p>
+  <div class="buttons"><a class="btn primary" href="#join">THAM GIA SERVER ↗</a><a class="btn" href="#about">KHÁM PHÁ TGM</a></div>
+ </div>
+ <aside class="serverbox">
+  <div class="servericon">TGM</div>
+  <div class="server-name">TGM CLUB</div>
+  <div class="server-sub">MINECRAFT COMMUNITY SERVER</div>
+  <div class="statusline"><i class="dot"></i> SERVER ADDRESS READY</div>
+  <div class="ipbox"><div class="iplabel">JAVA EDITION</div><div class="iprow"><span>tgmbeta.site:25034</span><button class="copy" onclick="copyText('tgmbeta.site:25034',this)">COPY</button></div></div>
+  <div class="ipbox"><div class="iplabel">BEDROCK / PE</div><div class="iprow"><span>tgmbeta.site</span><button class="copy" onclick="copyText('tgmbeta.site',this)">IP</button></div><div class="copyline"><small>Port: 25037</small><button class="copy" onclick="copyText('25037',this)">COPY PORT</button></div></div>
+ </aside>
+</div>
+<section id="about">
+ <h2 class="heading">ABOUT <span>TGM</span></h2>
+ <div class="grid">
+  <article class="card"><div class="emoji">⛏️</div><h3>Minecraft Community</h3><p>Nơi người chơi gặp gỡ, cùng khám phá và tạo nên những kỷ niệm trong Minecraft.</p></article>
+  <article class="card"><div class="emoji">🌍</div><h3>Java & Bedrock</h3><p>Hỗ trợ người chơi Java và Bedrock/PE tham gia bằng thông tin kết nối riêng.</p></article>
+  <article class="card"><div class="emoji">🤝</div><h3>Play Together</h3><p>Kết nối bạn bè, trò chuyện và tham gia các hoạt động cộng đồng TGM.</p></article>
+ </div>
+</section>
+<section id="join">
+ <h2 class="heading">HOW TO <span>JOIN</span></h2>
+ <div class="versions">
+  <div class="version"><strong>🖥 JAVA EDITION</strong><code>tgmbeta.site:25034</code><div class="copyline"><small>Server Address</small><button class="copy" onclick="copyText('tgmbeta.site:25034',this)">COPY ADDRESS</button></div></div>
+  <div class="version"><strong>📱 BEDROCK / PE</strong><code>tgmbeta.site</code><div class="copyline"><small>Server Address</small><button class="copy" onclick="copyText('tgmbeta.site',this)">COPY IP</button></div><div class="copyline"><small>Port: 25037</small><button class="copy" onclick="copyText('25037',this)">COPY PORT</button></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Hướng dẫn nhanh</h3><p><b>Java:</b> Multiplayer → Add Server → nhập địa chỉ Java ở trên.<br><b>Bedrock:</b> Servers → Add Server → nhập IP và Port Bedrock ở trên.</p></div>
+</section>
+<section id="community">
+ <h2 class="heading">JOIN THE <span>COMMUNITY</span></h2>
+ <div class="discord"><div><h3>TGM CLUB COMMUNITY</h3><p>Tham gia Discord để theo dõi thông báo, giveaway, chia sẻ nội dung và giao lưu cùng cộng đồng.<br>Thay đường dẫn bên nút Discord bằng link mời máy chủ của bạn.</p></div><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">OPEN DISCORD ↗</a></div>
+</section>
+</main>
+<footer><span>© <span id="year"></span> TGM CLUB — MINECRAFT COMMUNITY</span><span>MADE FOR THE TGM COMMUNITY ◈</span></footer>
+</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function copyText(value,button){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>feedback(button)).catch(()=>fallback(value,button));}else{fallback(value,button)}}
+function feedback(button){const old=button.textContent;button.textContent='COPIED ✓';setTimeout(()=>button.textContent=old,1400)}
+function fallback(value,button){const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);input.select();try{document.execCommand('copy');feedback(button)}catch(e){button.textContent='SELECT: '+value}input.remove()}
+</script>
+</body>
+</html>
