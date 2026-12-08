@@ -2,159 +2,371 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101014">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050a17">
 <meta name="description" content="TGM Club - Minecraft Server">
 <title>TGM CLUB - Minecraft Server</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800&family=Inter:wght@400;500;700&display=swap');
-:root{--bg:#101014;--panel:#19191f;--panel2:#22222a;--line:#ffffff12;--text:#f4f4f6;--muted:#a3a3b2;--acc:#56d68b;--acc2:#38bdf8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:400 14px Inter,system-ui,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:0 auto}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
-.logo{font:800 20px Orbitron,sans-serif;letter-spacing:.12em;display:flex;gap:8px;align-items:center}
-.logo span{color:var(--acc)}
-nav{display:flex;gap:24px;font-size:13px;color:var(--muted)}
-.pill{border:1px solid #56d68b55;background:#56d68b12;color:#7cf0aa;padding:6px 12px;border-radius:999px;font:700 11px Orbitron,sans-serif;letter-spacing:.08em}
-.hero{padding:74px 0 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.kicker{font:700 11px Orbitron,sans-serif;letter-spacing:.2em;color:var(--acc2)}
-.lead{color:var(--muted);font-size:15px;line-height:1.7;margin:14px 0 24px}
-.serverbox{background:linear-gradient(145deg,#22222a,#151519);border:1px solid #ffffff14;border-radius:16px;padding:24px;text-align:center;box-shadow:0 10px 40px #00000040}
-.servericon{width:104px;height:104px;border-radius:14px;margin:0 auto 16px;background:linear-gradient(135deg,#3d8b58,#1e4f35);display:flex;align-items:center;justify-content:center;border:1px solid #56d68b33}
-.statusline{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:8px}
-.ipbox{margin-top:20px;background:#101014aa;border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-family:monospace;font-size:13px;display:inline-flex;gap:12px}
-section{padding:34px 0}.heading{font:800 21px Orbitron,sans-serif;margin:0 0 20px}
-.versions{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.discord{background:linear-gradient(110deg,#29293d,#1c1c2a);border:1px solid #5865f244;border-radius:14px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:720px){nav{display:none}.hero{grid-template-columns:1fr}.versions{grid-template-columns:1fr}}
+/* ===== MÀU CUSTOM (đổi tại đây hoặc bấm chấm màu trên web) ===== */
+:root{--bg:#050a17;--panel:#0c1830;--panel2:#14264d;--text:#f1f7ff;--muted:#9fb2d0;--line:#ffffff1a;
+  --c1:#9fe7ff;--c2:#8b9bff;--c3:#f2d596}
+[data-theme="aurora"]{--bg:#04130f;--panel:#0a2420;--panel2:#0f3530;--c1:#6bffc8;--c2:#4fb7ff;--c3:#e9f7a0}
+[data-theme="rose"]{--bg:#120816;--panel:#1d0f26;--panel2:#2b1737;--c1:#ffb3d9;--c2:#b69bff;--c3:#ffe0a8}
+[data-theme="platinum"]{--bg:#0a0c11;--panel:#141821;--panel2:#1d2330;--c1:#e6edf7;--c2:#9fb0c8;--c3:#d9b86a}
 
-/* --- CODE TẠO HIỆU ỨNG TUYẾT --- */
-#snow-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 9999;
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--text);font:400 15px/1.65 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:0 auto;position:relative;z-index:2}
+
+/* ===== NỀN 3D: bầu trời, cực quang, trăng, núi, rừng, tinh thể ===== */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,#02050e 0%,var(--bg) 48%,color-mix(in srgb,var(--bg) 72%,var(--c2)) 100%);transition:background .6s}
+#sky i{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:1}}
+#aurora{position:fixed;top:0;left:0;right:0;height:75vh;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+#aurora b{position:absolute;left:-25%;width:150%;height:46%;border-radius:50%;filter:blur(38px);opacity:.5;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,var(--c1),var(--c2),transparent);animation:wave 15s ease-in-out infinite alternate}
+#aurora b:nth-child(1){top:2%}
+#aurora b:nth-child(2){top:16%;opacity:.36;animation-duration:19s;animation-direction:alternate-reverse;background:linear-gradient(90deg,transparent,var(--c2),var(--c3),transparent)}
+#aurora b:nth-child(3){top:30%;opacity:.28;animation-duration:23s}
+@keyframes wave{from{transform:translateX(-7%) skewX(-14deg) scaleY(.8)}to{transform:translateX(7%) skewX(14deg) scaleY(1.25)}}
+#moon{position:fixed;top:9vh;right:11vw;width:clamp(70px,16vw,130px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 36% 34%,#fff,#e2eeff 55%,#a9c3ec);
+  box-shadow:0 0 50px 14px color-mix(in srgb,var(--c1) 38%,transparent),0 0 170px 60px color-mix(in srgb,var(--c2) 24%,transparent);
+  animation:moonglow 8s ease-in-out infinite alternate}
+@keyframes moonglow{to{box-shadow:0 0 70px 24px color-mix(in srgb,var(--c1) 50%,transparent),0 0 210px 80px color-mix(in srgb,var(--c2) 30%,transparent)}}
+#forest{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#forest .lay{position:absolute;left:-6%;width:112%;bottom:0;height:64vh;will-change:transform}
+#forest .ridge{height:72vh;fill:color-mix(in srgb,var(--bg) 62%,var(--c2));opacity:.45;filter:blur(2px)}
+#forest .far{fill:color-mix(in srgb,var(--bg) 70%,#a9c4ee);opacity:.5;filter:blur(1.5px)}
+#forest .mid{fill:color-mix(in srgb,var(--bg) 82%,#000);opacity:.85}
+#forest .near{fill:color-mix(in srgb,var(--bg) 30%,#000)}
+#fog{position:absolute;left:-20%;width:140%;bottom:0;height:55vh;
+  background:radial-gradient(60% 50% at 30% 80%,color-mix(in srgb,var(--c1) 24%,transparent),transparent),
+             radial-gradient(50% 45% at 75% 90%,color-mix(in srgb,var(--c2) 20%,transparent),transparent);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(8%)}}
+#crystals{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:900px;overflow:hidden}
+.crp{position:absolute}
+.crw{animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(26px)}}
+.cr{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite}
+@keyframes spin{from{transform:rotateX(24deg) rotateY(0)}to{transform:rotateX(24deg) rotateY(360deg)}}
+.cr svg{position:absolute;inset:0;width:100%;height:100%;color:var(--c1);opacity:.6;filter:drop-shadow(0 0 7px var(--c1))}
+.cr svg:nth-child(2){transform:rotateY(60deg)}.cr svg:nth-child(3){transform:rotateY(120deg)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* ===== ĐẦU TRANG + TÊN 3D ===== */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;letter-spacing:.06em}
+nav{display:flex;gap:26px;color:var(--muted);font-size:14px}
+nav a:hover{color:var(--c1)}
+.themes{display:flex;gap:9px}
+.themes button{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff44;cursor:pointer;padding:0;transition:transform .2s}
+.themes button:hover{transform:scale(1.2)}
+.themes button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px #ffffff2a}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 40px}
+.big{font:800 clamp(52px,9vw,104px)/.95 "Bricolage Grotesque",sans-serif;margin:0 0 20px;letter-spacing:-.02em;perspective:900px}
+.big .row{display:block;width:max-content;transform-origin:left center;animation:sway 9s ease-in-out infinite;
+  filter:drop-shadow(1px 1px 0 #050a17) drop-shadow(2px 2px 0 #050a17) drop-shadow(3px 3px 0 #050a17) drop-shadow(0 14px 18px #000a)}
+.big .row+.row{animation-delay:-1.2s}
+@keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
+.big .ch{display:inline-block;background:linear-gradient(100deg,#fff,var(--c1),var(--c2),var(--c3),#fff);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite,float 3.2s ease-in-out infinite;animation-delay:0s,calc(var(--i)*.12s)}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.09em)}}
+.lead{color:var(--muted);max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:14px;border:1px solid var(--line);background:#ffffff0c;font-weight:600;margin:0 8px 8px 0;transition:.2s}
+.btn:hover{border-color:var(--c1);transform:translateY(-2px)}
+.btn.primary{position:relative;overflow:hidden;border:0;color:#06101e;background:linear-gradient(100deg,var(--c1),var(--c3))}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffffaa 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.8s infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+
+/* ===== THẺ KÍNH SANG TRỌNG ===== */
+.card{position:relative;border:1px solid transparent;border-radius:22px;padding:24px;transform-style:preserve-3d;transition:transform .15s ease-out;
+  box-shadow:0 30px 60px #0008,inset 0 1px 0 #ffffff14;
+  background:linear-gradient(115deg,transparent 40%,#ffffff16 50%,transparent 60%) 150% 0/250% 100% no-repeat padding-box,
+    linear-gradient(160deg,color-mix(in srgb,var(--panel2) 94%,transparent),color-mix(in srgb,var(--panel) 96%,transparent)) padding-box,
+    linear-gradient(135deg,var(--c1),transparent 42%,var(--c3)) border-box;
+  animation:gloss 7s ease-in-out infinite}
+@keyframes gloss{to{background-position:-50% 0,0 0,0 0}}
+.card .sname,.card .count,.card h3,.card .emoji{transform:translateZ(36px)}
+.live-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.sicon{width:64px;height:64px;border-radius:14px;flex:none;display:grid;place-items:center;font:800 18px "Bricolage Grotesque";color:#06101e;
+  background:linear-gradient(135deg,var(--c1),var(--c2)) center/cover;image-rendering:pixelated;box-shadow:0 0 24px color-mix(in srgb,var(--c1) 40%,transparent)}
+.sname{font:800 22px "Bricolage Grotesque",sans-serif;margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.on .dot{background:#4ade80;animation:pulse 1.8s infinite}.off .dot{background:#f87171}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}70%,100%{box-shadow:0 0 0 10px #4ade8000}}
+.count{font:800 52px/1 "Bricolage Grotesque",sans-serif;background:linear-gradient(100deg,#fff,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.count small{font-size:18px;font-weight:600;-webkit-text-fill-color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:#ffffff14;margin:12px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));transition:width 1s}
+.motd{font-size:13px;color:var(--c3);margin:0 0 6px;min-height:1.4em}
+.info{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 14px}
+.info b{color:var(--text);font-weight:600}.info span+span::before{content:"✦";margin-right:10px;color:var(--c3)}
+.players{display:flex;flex-wrap:wrap;gap:8px;min-height:30px}
+.pl{display:flex;align-items:center;gap:6px;background:#ffffff0d;border-radius:99px;padding:3px 10px 3px 4px;font-size:12px}
+.pl img{width:22px;height:22px;border-radius:50%;image-rendering:pixelated}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.ip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #ffffff14;font:500 13px ui-monospace,Menlo,monospace}
+.ip em{font:600 11px "Be Vietnam Pro";font-style:normal;color:var(--c1);display:block;letter-spacing:.08em}
+.copy{border:0;border-radius:99px;padding:7px 14px;background:linear-gradient(100deg,var(--c1),var(--c3));color:#06101e;font-weight:700;font-size:12px;cursor:pointer}
+
+section{padding:36px 0}
+h2{font:800 28px "Bricolage Grotesque",sans-serif;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid .card h3{margin:0 0 6px;font-size:17px}.grid .card p{margin:0;color:var(--muted)}
+.emoji{font-size:26px;margin-bottom:8px}
+
+/* ===== DISCORD ===== */
+.discord{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  background:linear-gradient(115deg,transparent 40%,#ffffff16 50%,transparent 60%) 150% 0/250% 100% no-repeat padding-box,
+    linear-gradient(110deg,color-mix(in srgb,#5865f2 32%,var(--panel)),var(--panel)) padding-box,
+    linear-gradient(135deg,#5865f2,transparent 45%,var(--c1)) border-box;
+  animation:gloss 7s ease-in-out infinite,dglow 3s ease-in-out infinite alternate}
+@keyframes dglow{from{box-shadow:0 20px 50px #0008,0 0 0 #5865f200}to{box-shadow:0 20px 50px #0008,0 0 44px #5865f266}}
+.discord h3{margin:0 0 6px;font:800 22px "Bricolage Grotesque",sans-serif}
+.discord p{margin:0;color:var(--muted);max-width:52ch}
+.dstats{display:flex;gap:18px;margin-top:12px;font-size:13px;color:var(--muted)}.dstats b{color:var(--text)}
+.btn.dc{background:#5865f2;border:0;color:#fff;margin:0;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #5865f299}70%,100%{box-shadow:0 0 0 14px #5865f200}}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+@media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="snow-canvas"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="arm" d="M0 0V-90M0-32L-18-48M0-32L18-48M0-56L-14-70M0-56L14-70M0-76L-8-84M0-76L8-84"/>
+<g id="flake"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g>
+</defs></svg>
+
+<div id="sky" aria-hidden="true"></div>
+<div id="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
+<div id="moon" aria-hidden="true"></div>
+<div id="forest" aria-hidden="true"><div id="fog"></div></div>
+<div id="crystals" aria-hidden="true"></div>
+<canvas id="snow"></canvas>
+
 <div class="wrap">
-<header>
-<a class="logo" href="#">TGM <span>CLUB</span></a>
-<nav><a href="#about">Giới thiệu</a><a href="#..."></a></nav>
-<div class="pill">● MINECRAFT COMMUNITY</div>
+  <header>
+    <a class="logo" href="#">TGM CLUB</a>
+    <nav><a href="#live">Trực tuyến</a><a href="#about">Giới thiệu</a><a href="#join">Cách vào</a><a href="#community">Discord</a></nav>
+    <div class="themes" id="themes" aria-label="Đổi màu giao diện"></div>
+  </header>
 
-<!-- ======================================================= -->
-<!-- TỪ DÒNG 38 TRỞ ĐI CỦA BẠN (PHẦN THÂN WEB) GIỮ NGUYÊN -->
-<!-- ======================================================= -->
-</header>
-<main>
-<div class="hero">
- <div>
-  <div class="kicker">YOUR WORLD. YOUR COMMUNITY.</div>
-  <h1>WELCOME TO<br><span>TGM CLUB.</span></h1>
-  <p class="lead">Chào mừng bạn đến với TGM Club — cộng đồng Minecraft dành cho những người thích khám phá, sinh tồn, sáng tạo và kết nối bạn bè. Vào server và tạo nên hành trình của riêng bạn!</p>
-  <div class="buttons"><a class="btn primary" href="#join">THAM GIA SERVER ↗</a><a class="btn" href="#about">KHÁM PHÁ TGM</a></div>
- </div>
- <aside class="serverbox">
-  <div class="servericon">TGM</div>
-  <div class="server-name">TGM CLUB</div>
-  <div class="server-sub">MINECRAFT COMMUNITY SERVER</div>
-  <div class="statusline"><i class="dot"></i> SERVER ADDRESS READY</div>
-  <div class="ipbox"><div class="iplabel">JAVA EDITION</div><div class="iprow"><span>tgmbeta.site:25034</span><button class="copy" onclick="copyText('tgmbeta.site:25034',this)">COPY</button></div></div>
-  <div class="ipbox"><div class="iplabel">BEDROCK / PE</div><div class="iprow"><span>tgmbeta.site</span><button class="copy" onclick="copyText('tgmbeta.site',this)">IP</button></div><div class="copyline"><small>Port: 25037</small><button class="copy" onclick="copyText('25037',this)">COPY PORT</button></div></div>
- </aside>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 class="big" id="bigname" aria-label="TGM CLUB"><span class="row">TGM</span><span class="row">CLUB</span></h1>
+        <p class="lead">Cộng đồng Minecraft cho người thích khám phá, sinh tồn, sáng tạo và kết bạn. Vào server và tạo nên hành trình của riêng bạn.</p>
+        <a class="btn primary" href="#join">Tham gia server</a><a class="btn" href="#about">Khám phá TGM</a>
+      </div>
+
+      <aside class="card" id="live" aria-live="polite">
+        <div class="live-top">
+          <div class="sicon" id="icon">TGM</div>
+          <div>
+            <p class="sname">TGM CLUB</p>
+            <span class="status" id="status"><i class="dot"></i><span id="stxt">Đang kiểm tra…</span></span>
+          </div>
+        </div>
+        <div class="count"><span id="pc">–</span> <small>/ <span id="pm">–</span> người chơi</small></div>
+        <div class="bar"><i id="fill"></i></div>
+        <p class="motd" id="motd"></p>
+        <p class="info"><span>Phiên bản <b id="ver">–</b></span><span>Phần mềm <b id="soft">–</b></span></p>
+        <div class="players" id="plist"></div>
+        <p class="hint" id="phint"></p>
+        <div class="ip"><div><em>JAVA</em>tgmbeta.site:25034</div><button class="copy" data-copy="tgmbeta.site:25034">COPY</button></div>
+        <div class="ip"><div><em>BEDROCK / PE</em>tgmbeta.site · port 25037</div><button class="copy" data-copy="tgmbeta.site">COPY IP</button></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <h2>Về TGM</h2>
+      <div class="grid">
+        <article class="card"><div class="emoji">⛏️</div><h3>Cộng đồng Minecraft</h3><p>Nơi người chơi gặp gỡ, cùng khám phá và tạo nên kỷ niệm.</p></article>
+        <article class="card"><div class="emoji">🌍</div><h3>Java &amp; Bedrock</h3><p>Người chơi Java và Bedrock/PE đều vào được bằng thông tin riêng.</p></article>
+        <article class="card"><div class="emoji">❄️</div><h3>Chơi cùng nhau</h3><p>Kết bạn, trò chuyện và tham gia các hoạt động cộng đồng TGM.</p></article>
+      </div>
+    </section>
+
+    <section id="join">
+      <h2>Cách vào server</h2>
+      <div class="card">
+        <p style="margin:0"><b>Java:</b> Multiplayer → Add Server → nhập <code>tgmbeta.site:25034</code>.<br>
+        <b>Bedrock:</b> Servers → Add Server → IP <code>tgmbeta.site</code>, Port <code>25037</code>.</p>
+      </div>
+    </section>
+
+    <section id="community">
+      <h2>Tham gia Discord</h2>
+      <div class="card discord">
+        <div>
+          <h3 id="dname">TGM CLUB Community</h3>
+          <p>Săn giveaway mùa đông, xem thông báo mới nhất, tìm đồng đội và trò chuyện mỗi ngày cùng cả cộng đồng TGM.</p>
+          <div class="dstats" id="dstats"></div>
+        </div>
+        <a class="btn dc" href="https://discord.gg/CgWxs927H" target="_blank" rel="noopener">💬 Vào Discord</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> TGM CLUB — Minecraft Community</footer>
 </div>
-<section id="about">
- <h2 class="heading">ABOUT <span>TGM</span></h2>
- <div class="grid">
-  <article class="card"><div class="emoji">⛏️</div><h3>Minecraft Community</h3><p>Nơi người chơi gặp gỡ, cùng khám phá và tạo nên những kỷ niệm trong Minecraft.</p></article>
-  <article class="card"><div class="emoji">🌍</div><h3>Java & Bedrock</h3><p>Hỗ trợ người chơi Java và Bedrock/PE tham gia bằng thông tin kết nối riêng.</p></article>
-  <article class="card"><div class="emoji">🤝</div><h3>Play Together</h3><p>Kết nối bạn bè, trò chuyện và tham gia các hoạt động cộng đồng TGM.</p></article>
- </div>
-</section>
-<section id="join">
- <h2 class="heading">HOW TO <span>JOIN</span></h2>
- <div class="versions">
-  <div class="version"><strong>🖥 JAVA EDITION</strong><code>tgmbeta.site:25034</code><div class="copyline"><small>Server Address</small><button class="copy" onclick="copyText('tgmbeta.site:25034',this)">COPY ADDRESS</button></div></div>
-  <div class="version"><strong>📱 BEDROCK / PE</strong><code>tgmbeta.site</code><div class="copyline"><small>Server Address</small><button class="copy" onclick="copyText('tgmbeta.site',this)">COPY IP</button></div><div class="copyline"><small>Port: 25037</small><button class="copy" onclick="copyText('25037',this)">COPY PORT</button></div></div>
- </div>
- <div class="card" style="margin-top:14px"><h3>Hướng dẫn nhanh</h3><p><b>Java:</b> Multiplayer → Add Server → nhập địa chỉ Java ở trên.<br><b>Bedrock:</b> Servers → Add Server → nhập IP và Port Bedrock ở trên.</p></div>
-</section>
-<section id="community">
- <h2 class="heading">JOIN THE <span>COMMUNITY</span></h2>
- <div class="discord"><div><h3>TGM CLUB COMMUNITY</h3><p>Tham gia Discord để theo dõi thông báo, giveaway, chia sẻ nội dung và giao lưu cùng cộng đồng.<br>Thay đường dẫn bên nút Discord bằng link mời máy chủ của bạn.</p></div><a class="btn" href="https://discord.com/" target="_blank" rel="noopener">OPEN DISCORD ↗</a></div>
-</section>
-</main>
-<footer><span>© <span id="year"></span> TGM CLUB — MINECRAFT COMMUNITY</span><span>MADE FOR THE TGM COMMUNITY ◈</span></footer>
-</div>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-function copyText(value,button){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>feedback(button)).catch(()=>fallback(value,button));}else{fallback(value,button)}}
-function feedback(button){const old=button.textContent;button.textContent='COPIED ✓';setTimeout(()=>button.textContent=old,1400)}
-function fallback(value,button){const input=document.createElement('textarea');input.value=value;document.body.appendChild(input);input.select();try{document.execCommand('copy');feedback(button)}catch(e){button.textContent='SELECT: '+value}input.remove()}
-<script>
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
+/* ===== CẤU HÌNH ===== */
+const CONFIG={javaAddress:"tgmbeta.site:25034",discordInvite:"CgWxs927H",refreshSeconds:30};
+const $=id=>document.getElementById(id), rnd0=Math.random;
+$("year").textContent=new Date().getFullYear();
 
-    const snowflakes = [];
-    const maxSnowflakes = 150; // Số lượng hạt tuyết (tăng lên 300 nếu muốn dày hơn)
+/* Chữ tên chuyển động */
+document.querySelectorAll("#bigname .row").forEach((row,r)=>{
+  const t=row.textContent;row.textContent="";
+  [...t].forEach((c,i)=>{const s=document.createElement("span");s.className="ch";s.textContent=c;s.style.setProperty("--i",i+r*3);s.setAttribute("aria-hidden","true");row.appendChild(s)});
+});
 
-    class Snowflake {
-        constructor() {
-            this.reset();
-            this.y = Math.random() * height; 
-        }
-        reset() {
-            this.x = Math.random() * width;
-            this.y = -Math.random() * 20;
-            this.radius = Math.random() * 2 + 1;
-            this.speedY = Math.random() * 1.5 + 0.5;
-            this.speedX = Math.random() * 0.5 - 0.25;
-            this.opacity = Math.random() * 0.5 + 0.3;
-        }
-        update() {
-            this.y += this.speedY;
-            this.x += this.speedX;
-            if (this.y > height) { this.reset(); }
-            if (this.x > width) this.x = 0;
-            if (this.x < 0) this.x = width;
-        }
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-            ctx.fill();
-        }
+/* Đổi màu giao diện */
+const THEMES={frost:["#9fe7ff","#8b9bff"],aurora:["#6bffc8","#4fb7ff"],rose:["#ffb3d9","#b69bff"],platinum:["#e6edf7","#d9b86a"]};
+const tbox=$("themes");
+function setTheme(n){
+  if(n==="frost")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",n);
+  tbox.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===n));
+  try{localStorage.setItem("tgm-theme2",n)}catch(e){}
+}
+Object.entries(THEMES).forEach(([n,[a,b]])=>{const btn=document.createElement("button");btn.dataset.t=n;btn.title=n;btn.style.background=`linear-gradient(135deg,${a},${b})`;btn.onclick=()=>setTheme(n);tbox.appendChild(btn)});
+let saved="frost";try{saved=localStorage.getItem("tgm-theme2")||"frost"}catch(e){}
+setTheme(THEMES[saved]?saved:"frost");
+
+/* Copy */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]");if(!b)return;
+  const v=b.dataset.copy,old=b.textContent,done=()=>{b.textContent="ĐÃ COPY ✓";setTimeout(()=>b.textContent=old,1400)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(done);
+  else{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();done()}
+});
+
+/* ===== CAMERA: chuột / ngón tay / nghiêng điện thoại ===== */
+const cam={x:0,y:0,tx:0,ty:0},layers=[];
+addEventListener("pointermove",e=>{cam.tx=(e.clientX/innerWidth-.5)*2;cam.ty=(e.clientY/innerHeight-.5)*2});
+function onTilt(e){if(e.gamma==null)return;cam.tx=Math.max(-1,Math.min(1,e.gamma/25));cam.ty=Math.max(-1,Math.min(1,(e.beta-45)/25))}
+if(window.DeviceOrientationEvent){
+  if(typeof DeviceOrientationEvent.requestPermission==="function")
+    addEventListener("click",()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r==="granted")addEventListener("deviceorientation",onTilt)}).catch(()=>{})},{once:true});
+  else addEventListener("deviceorientation",onTilt);
+}
+
+/* Sao */
+(()=>{const sky=$("sky");for(let i=0;i<90;i++){const s=document.createElement("i"),z=1+rnd0()*2;
+  s.style.cssText=`left:${rnd0()*100}%;top:${rnd0()*62}%;width:${z}px;height:${z}px;--d:${2+rnd0()*4}s;animation-delay:-${rnd0()*5}s`;sky.appendChild(s)}})();
+layers.push({el:$("moon"),k:6});
+
+/* Rừng thông + dãy núi (xa → gần) */
+(()=>{
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  function pine(x,b,h,w){const n=5,R=[],L=[];
+    for(let i=1;i<=n;i++){const y=b-h+h*i/n,hw=w*i/n/2;R.push([x+hw,y]);L.unshift([x-hw,y]);if(i<n){R.push([x+hw*.5,y-h*.012]);L.unshift([x-hw*.5,y-h*.012])}}
+    return [[x,b-h],...R,...L].map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}
+  function mk(cls,inner,k){const w=document.createElement("div");w.innerHTML=`<svg class="lay ${cls}" viewBox="0 0 1000 500" preserveAspectRatio="none">${inner}</svg>`;const el=w.firstChild;layers.push({el,k});return el}
+  function trees(cls,count,hmin,hmax,edge,k){let t="";
+    for(let i=0;i<count;i++){const x=(edge?(rnd()<.5?rnd()*.2:.8+rnd()*.2):rnd())*1000,h=hmin+rnd()*(hmax-hmin);t+=`<polygon points="${pine(x,505,h,h*.6)}"/>`}
+    return mk(cls,t,k)}
+  let p="0,500";for(let x=0;x<=1000;x+=40)p+=` ${x},${330+rnd()*80-(x%120<40?35:0)}`;p+=" 1000,500";
+  const box=$("forest"),fog=$("fog");
+  box.insertBefore(mk("ridge",`<polygon points="${p}"/>`,4),fog);
+  box.insertBefore(trees("far",30,150,240,false,8),fog);
+  box.insertBefore(trees("mid",16,230,350,false,22),fog);
+  box.appendChild(trees("near",8,400,520,true,55));
+})();
+
+/* Tinh thể tuyết 3D xoay (3 mặt phẳng cắt nhau) */
+(()=>{
+  const flake='<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><use href="#flake"/></svg>';
+  [{l:"-6%",t:"12%",s:"clamp(130px,26vw,230px)",d:"26s",k:18},{r:"3%",t:"48%",s:"clamp(90px,16vw,150px)",d:"19s",k:30},{l:"58%",t:"4%",s:"clamp(60px,10vw,96px)",d:"14s",k:42}]
+  .forEach(c=>{const p=document.createElement("div");p.className="crp";
+    ["l","r"].forEach(a=>{if(c[a])p.style[a==="l"?"left":"right"]=c[a]});p.style.top=c.t;
+    p.innerHTML=`<div class="crw"><div class="cr" style="--s:${c.s};--d:${c.d}">${flake}${flake}${flake}</div></div>`;
+    $("crystals").appendChild(p);layers.push({el:p,k:c.k})});
+})();
+
+/* ===== TUYẾT 3D ===== */
+(()=>{
+  const cv=$("snow"),ctx=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);let W,H;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  function sprite(soft){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);
+    r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(soft,"rgba(255,255,255,.85)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return c}
+  const sharp=sprite(.55),blur=sprite(.05),N=innerWidth<700?220:420,fl=[];
+  for(let i=0;i<N;i++)fl.push({x:rnd0(),y:rnd0(),z:Math.pow(rnd0(),1.6)*.95+.05,ph:rnd0()*6.28,sw:.3+rnd0()*.7});
+  fl.sort((a,b)=>a.z-b.z);
+  let last=performance.now();
+  function loop(t){
+    const dt=Math.min(.05,(t-last)/1000);last=t;
+    cam.x+=(cam.tx-cam.x)*.05;cam.y+=(cam.ty-cam.y)*.05;
+    layers.forEach(l=>l.el.style.transform=`translate3d(${-cam.x*l.k}px,${-cam.y*l.k*.25}px,0)`);
+    ctx.clearRect(0,0,W,H);const wind=Math.sin(t/3000)*.012+.006;
+    for(const f of fl){
+      f.y+=dt*(.05+f.z*.16);f.ph+=dt*f.sw;f.x+=dt*(wind*f.z+Math.sin(f.ph)*.004);
+      if(f.y>1.03){f.y=-.03;f.x=rnd0()}
+      const px=((((f.x-cam.x*.06*f.z)%1)+1)%1)*W,py=(f.y-cam.y*.03*f.z)*H,s=2+f.z*f.z*22;
+      ctx.globalAlpha=f.z>.7?.5:.35+f.z*.6;ctx.drawImage(f.z>.7?blur:sharp,px-s/2,py-s/2,s,s);
     }
+    ctx.globalAlpha=1;requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
 
-    for (let i = 0; i < maxSnowflakes; i++) { snowflakes.push(new Snowflake()); }
+/* Thẻ nghiêng 3D */
+document.querySelectorAll(".card").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
+  ["pointerleave","pointerup","pointercancel"].forEach(ev=>c.addEventListener(ev,()=>c.style.transform=""));
+});
 
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        snowflakes.forEach(flake => { flake.update(); flake.draw(); });
-        requestAnimationFrame(animate);
-    }
-    animate();
+/* ===== THÔNG SỐ SERVER TRỰC TIẾP (2 nguồn dự phòng) ===== */
+function countTo(el,to){const from=+el.textContent||0,t0=performance.now();
+  (function s(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(s)})(t0)}
+async function getJson(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;return r.json()}
+async function fetchStatus(){
+  const a=CONFIG.javaAddress;
+  try{const d=await getJson("https://api.mcsrvstat.us/3/"+a);
+    return{online:!!d.online,on:d.players?.online??0,max:d.players?.max??0,ver:d.version,soft:d.software,motd:(d.motd?.clean||[]).join(" "),icon:d.icon,list:(d.players?.list||[]).map(p=>p.name)}}catch(e){}
+  const d=await getJson("https://api.mcstatus.io/v2/status/java/"+a);
+  return{online:!!d.online,on:d.players?.online??0,max:d.players?.max??0,ver:d.version?.name_clean,soft:d.software,motd:d.motd?.clean||"",icon:d.icon,list:(d.players?.list||[]).map(p=>p.name_clean)}
+}
+async function loadServer(){
+  const st=$("status");
+  try{
+    const d=await fetchStatus();
+    if(!d.online){st.className="status off";$("stxt").textContent="Server đang tắt";$("pc").textContent="0";$("fill").style.width="0";$("plist").innerHTML="";$("phint").textContent="";return}
+    st.className="status on";$("stxt").textContent="Đang hoạt động";
+    countTo($("pc"),d.on);$("pm").textContent=d.max;$("fill").style.width=(d.max?Math.min(100,d.on/d.max*100):0)+"%";
+    $("ver").textContent=d.ver||"–";$("soft").textContent=d.soft||"Minecraft";$("motd").textContent=d.motd.trim();
+    if(d.icon){const i=$("icon");i.style.backgroundImage=`url(${d.icon})`;i.textContent=""}
+    $("plist").innerHTML=d.list.slice(0,12).map(n=>`<span class="pl"><img src="https://mc-heads.net/avatar/${encodeURIComponent(n)}/22" alt="">${String(n).replace(/[<>&]/g,"")}</span>`).join("");
+    $("phint").textContent=d.on===0?"Chưa có ai online — vào chơi đầu tiên nào!":(d.list.length?"":"Server không công khai danh sách tên người chơi.");
+  }catch(e){
+    st.className="status off";$("stxt").textContent="Không lấy được dữ liệu";
+    $("phint").textContent="Hãy mở bằng link web thật (https), không phải xem trước file.";
+  }
+}
+loadServer();setInterval(loadServer,CONFIG.refreshSeconds*1000);
 
-    window.addEventListener('resize', () => {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-    });
+/* ===== DISCORD ===== */
+(async()=>{try{
+  const d=await getJson("https://discord.com/api/v10/invites/"+CONFIG.discordInvite+"?with_counts=true");
+  $("dstats").innerHTML=`<span><b>${d.approximate_presence_count??"–"}</b> đang online</span><span><b>${d.approximate_member_count??"–"}</b> thành viên</span>`;
+  if(d.guild?.name)$("dname").textContent=d.guild.name;
+}catch(e){}})();
 </script>
-</body>
-</html>
 </body>
 </html>
