@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#050a17">
+<meta name="theme-color" content="#07080a">
 <meta name="description" content="TGM Club - Minecraft Server">
 <title>TGM CLUB - Minecraft Server</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===== MÀU CUSTOM (đổi tại đây hoặc bấm chấm màu trên web) ===== */
-:root{--bg:#050a17;--panel:#0c1830;--panel2:#14264d;--text:#f1f7ff;--muted:#9fb2d0;--line:#ffffff1a;
-  --c1:#9fe7ff;--c2:#8b9bff;--c3:#f2d596}
-[data-theme="aurora"]{--bg:#04130f;--panel:#0a2420;--panel2:#0f3530;--c1:#6bffc8;--c2:#4fb7ff;--c3:#e9f7a0}
-[data-theme="rose"]{--bg:#120816;--panel:#1d0f26;--panel2:#2b1737;--c1:#ffb3d9;--c2:#b69bff;--c3:#ffe0a8}
-[data-theme="platinum"]{--bg:#0a0c11;--panel:#141821;--panel2:#1d2330;--c1:#e6edf7;--c2:#9fb0c8;--c3:#d9b86a}
+:root{--bg:#07080a;--panel:#101216;--panel2:#1a1d24;--text:#f2f5f9;--muted:#a8b0bd;--line:#ffffff1a;
+  --c1:#eef2f7;--c2:#9aa6b8;--c3:#ffd9a0;--fogc:#4a4f58;--lamp:255,222,170}
+[data-theme="frost"]{--bg:#050a14;--panel:#0b1626;--panel2:#12233d;--c1:#9fe7ff;--c2:#8b9bff;--c3:#f2d596;--fogc:#3a4a66;--lamp:190,230,255}
+[data-theme="aurora"]{--bg:#04100d;--panel:#0a1f1b;--panel2:#103029;--c1:#6bffc8;--c2:#4fb7ff;--c3:#e9f7a0;--fogc:#2f4f48;--lamp:170,255,220}
+[data-theme="rose"]{--bg:#0e0710;--panel:#1a0f21;--panel2:#291732;--c1:#ffb3d9;--c2:#b69bff;--c3:#ffe0a8;--fogc:#55405f;--lamp:255,200,225}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
@@ -22,43 +22,32 @@ body{margin:0;color:var(--text);font:400 15px/1.65 "Be Vietnam Pro",system-ui,sa
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1100px,92%);margin:0 auto;position:relative;z-index:2}
 
-/* ===== NỀN 3D: bầu trời, cực quang, trăng, núi, rừng, tinh thể ===== */
-#sky{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:linear-gradient(180deg,#02050e 0%,var(--bg) 48%,color-mix(in srgb,var(--bg) 72%,var(--c2)) 100%);transition:background .6s}
-#sky i{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.1}to{opacity:1}}
-#aurora{position:fixed;top:0;left:0;right:0;height:75vh;z-index:0;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
-#aurora b{position:absolute;left:-25%;width:150%;height:46%;border-radius:50%;filter:blur(38px);opacity:.5;mix-blend-mode:screen;
-  background:linear-gradient(90deg,transparent,var(--c1),var(--c2),transparent);animation:wave 15s ease-in-out infinite alternate}
-#aurora b:nth-child(1){top:2%}
-#aurora b:nth-child(2){top:16%;opacity:.36;animation-duration:19s;animation-direction:alternate-reverse;background:linear-gradient(90deg,transparent,var(--c2),var(--c3),transparent)}
-#aurora b:nth-child(3){top:30%;opacity:.28;animation-duration:23s}
-@keyframes wave{from{transform:translateX(-7%) skewX(-14deg) scaleY(.8)}to{transform:translateX(7%) skewX(14deg) scaleY(1.25)}}
-#moon{position:fixed;top:9vh;right:11vw;width:clamp(70px,16vw,130px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at 36% 34%,#fff,#e2eeff 55%,#a9c3ec);
-  box-shadow:0 0 50px 14px color-mix(in srgb,var(--c1) 38%,transparent),0 0 170px 60px color-mix(in srgb,var(--c2) 24%,transparent);
-  animation:moonglow 8s ease-in-out infinite alternate}
-@keyframes moonglow{to{box-shadow:0 0 70px 24px color-mix(in srgb,var(--c1) 50%,transparent),0 0 210px 80px color-mix(in srgb,var(--c2) 30%,transparent)}}
-#forest{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#forest .lay{position:absolute;left:-6%;width:112%;bottom:0;height:64vh;will-change:transform}
-#forest .ridge{height:72vh;fill:color-mix(in srgb,var(--bg) 62%,var(--c2));opacity:.45;filter:blur(2px)}
-#forest .far{fill:color-mix(in srgb,var(--bg) 70%,#a9c4ee);opacity:.5;filter:blur(1.5px)}
-#forest .mid{fill:color-mix(in srgb,var(--bg) 82%,#000);opacity:.85}
-#forest .near{fill:color-mix(in srgb,var(--bg) 30%,#000)}
-#fog{position:absolute;left:-20%;width:140%;bottom:0;height:55vh;
-  background:radial-gradient(60% 50% at 30% 80%,color-mix(in srgb,var(--c1) 24%,transparent),transparent),
-             radial-gradient(50% 45% at 75% 90%,color-mix(in srgb,var(--c2) 20%,transparent),transparent);animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translateX(8%)}}
-#crystals{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:900px;overflow:hidden}
-.crp{position:absolute}
-.crw{animation:bob 7s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(26px)}}
-.cr{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin var(--d) linear infinite}
-@keyframes spin{from{transform:rotateX(24deg) rotateY(0)}to{transform:rotateX(24deg) rotateY(360deg)}}
-.cr svg{position:absolute;inset:0;width:100%;height:100%;color:var(--c1);opacity:.6;filter:drop-shadow(0 0 7px var(--c1))}
-.cr svg:nth-child(2){transform:rotateY(60deg)}.cr svg:nth-child(3){transform:rotateY(120deg)}
+/* ===== CÔNG VIÊN ĐÊM TUYẾT (đen trắng, sương mù, đèn đường) ===== */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 55% at 50% 50%,color-mix(in srgb,var(--fogc) 85%,#fff) 0%,var(--fogc) 28%,color-mix(in srgb,var(--fogc) 35%,#000) 62%,#050607 100%)}
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sl{position:absolute;top:0;left:-60px;width:calc(100% + 120px);height:100%;will-change:transform}
+.sl svg{display:block;width:100%;height:100%}
+.gs0{stop-color:color-mix(in srgb,var(--fogc) 78%,#fff)}.gs1{stop-color:color-mix(in srgb,var(--fogc) 28%,#000)}
+.ps0{stop-color:color-mix(in srgb,var(--fogc) 35%,#fff)}.ps1{stop-color:color-mix(in srgb,var(--fogc) 50%,#000)}
+.glow{position:absolute;border-radius:50%;animation:flick var(--fd) ease-in-out infinite;animation-delay:var(--fl);
+  background:radial-gradient(closest-side,rgba(var(--lamp),.95),rgba(var(--lamp),.4) 22%,rgba(var(--lamp),.1) 55%,transparent)}
+.gl2{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--lamp),.26),transparent)}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:.92}50%{opacity:.7}54%{opacity:.96}}
+.fogb{position:absolute;left:-20%;width:140%;border-radius:50%;background:radial-gradient(closest-side,rgba(205,211,222,.26),transparent);animation:fogx var(--fd) ease-in-out infinite alternate}
+@keyframes fogx{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+#vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(0,0,0,.68))}
+#grain{position:fixed;inset:-50px;z-index:1;pointer-events:none;opacity:.08;animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-18px,10px)}50%{transform:translate(12px,-16px)}75%{transform:translate(-8px,-6px)}100%{transform:translate(0,0)}}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+h2,.lead,.hint,footer,.dstats{text-shadow:0 1px 10px #000b}
+.mbtn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:9px;
+  padding:10px 15px;border-radius:99px;border:1px solid #ffffff2e;background:#0b0d11d9;color:var(--text);font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mbtn:hover{border-color:var(--c3)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}.eq i{width:3px;height:4px;background:var(--c3);border-radius:2px}
+.mbtn[aria-pressed="true"] .eq i{animation:eq .9s ease-in-out infinite alternate}
+.mbtn[aria-pressed="true"] .eq i:nth-child(2){animation-delay:.2s}.mbtn[aria-pressed="true"] .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:14px}}
 
 /* ===== ĐẦU TRANG + TÊN 3D ===== */
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
@@ -71,13 +60,14 @@ nav a:hover{color:var(--c1)}
 .themes button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px #ffffff2a}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 40px}
 .big{font:800 clamp(52px,9vw,104px)/.95 "Bricolage Grotesque",sans-serif;margin:0 0 20px;letter-spacing:-.02em;perspective:900px}
-.big .row{display:block;width:max-content;transform-origin:left center;animation:sway 9s ease-in-out infinite;
-  filter:drop-shadow(1px 1px 0 #050a17) drop-shadow(2px 2px 0 #050a17) drop-shadow(3px 3px 0 #050a17) drop-shadow(0 14px 18px #000a)}
+.big .row{display:block;width:max-content;transform-origin:left center;animation:sway 9s ease-in-out infinite}
+@media(hover:hover) and (min-width:900px){.big .row{filter:drop-shadow(1px 1px 0 #050a17) drop-shadow(2px 2px 0 #050a17) drop-shadow(3px 3px 0 #050a17) drop-shadow(0 14px 18px #000a)}}
 .big .row+.row{animation-delay:-1.2s}
 @keyframes sway{0%,100%{transform:rotateY(-18deg) rotateX(5deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
-.big .ch{display:inline-block;background:linear-gradient(100deg,#fff,var(--c1),var(--c2),var(--c3),#fff);background-size:300% 100%;
+.big .ch{display:inline-block;background:linear-gradient(100deg,#fff,var(--c1),var(--c2),var(--c3),#fff);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 6s linear infinite,float 3.2s ease-in-out infinite;animation-delay:0s,calc(var(--i)*.12s)}
+  animation:float 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@media(hover:hover) and (min-width:900px){.big .ch{animation:shine 6s linear infinite,float 3.2s ease-in-out infinite;animation-delay:0s,calc(var(--i)*.12s)}}
 @keyframes shine{to{background-position:300% 0}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-.09em)}}
 .lead{color:var(--muted);max-width:46ch;margin:0 0 26px}
@@ -140,21 +130,20 @@ h2{font:800 28px "Bricolage Grotesque",sans-serif;margin:0 0 18px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 :focus-visible{outline:2px solid var(--c1);outline-offset:3px}
 @media(max-width:760px){nav{display:none}.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:760px),(hover:none){.card,.discord{animation:none;transform-style:flat}.card .sname,.card .count,.card h3,.card .emoji{transform:none}.btn.dc{animation:none}}
+.lite #grain{display:none}.lite .fogb:nth-child(n+3){display:none}.lite .glow{animation:none}
+@media(max-width:760px){#grain{animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<path id="arm" d="M0 0V-90M0-32L-18-48M0-32L18-48M0-56L-14-70M0-56L14-70M0-76L-8-84M0-76L8-84"/>
-<g id="flake"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g>
-</defs></svg>
-
-<div id="sky" aria-hidden="true"></div>
-<div id="aurora" aria-hidden="true"><b></b><b></b><b></b></div>
-<div id="moon" aria-hidden="true"></div>
-<div id="forest" aria-hidden="true"><div id="fog"></div></div>
-<div id="crystals" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true"></div>
+<div id="scene" aria-hidden="true"></div>
+<div id="vig" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
 <canvas id="snow"></canvas>
+
+<button class="mbtn" id="mbtn" aria-pressed="false" aria-label="Bật hoặc tắt nhạc Giáng sinh"><span class="eq"><i></i><i></i><i></i></span><span id="mtxt">Nhạc Giáng sinh</span></button>
 
 <div class="wrap">
   <header>
@@ -236,16 +225,16 @@ document.querySelectorAll("#bigname .row").forEach((row,r)=>{
 });
 
 /* Đổi màu giao diện */
-const THEMES={frost:["#9fe7ff","#8b9bff"],aurora:["#6bffc8","#4fb7ff"],rose:["#ffb3d9","#b69bff"],platinum:["#e6edf7","#d9b86a"]};
+const THEMES={noir:["#eef2f7","#ffd9a0"],frost:["#9fe7ff","#8b9bff"],aurora:["#6bffc8","#4fb7ff"],rose:["#ffb3d9","#b69bff"]};
 const tbox=$("themes");
 function setTheme(n){
-  if(n==="frost")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",n);
+  if(n==="noir")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",n);
   tbox.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===n));
-  try{localStorage.setItem("tgm-theme2",n)}catch(e){}
+  try{localStorage.setItem("tgm-theme3",n)}catch(e){}
 }
 Object.entries(THEMES).forEach(([n,[a,b]])=>{const btn=document.createElement("button");btn.dataset.t=n;btn.title=n;btn.style.background=`linear-gradient(135deg,${a},${b})`;btn.onclick=()=>setTheme(n);tbox.appendChild(btn)});
-let saved="frost";try{saved=localStorage.getItem("tgm-theme2")||"frost"}catch(e){}
-setTheme(THEMES[saved]?saved:"frost");
+let saved="noir";try{saved=localStorage.getItem("tgm-theme3")||"noir"}catch(e){}
+setTheme(THEMES[saved]?saved:"noir");
 
 /* Copy */
 document.addEventListener("click",e=>{
@@ -265,57 +254,127 @@ if(window.DeviceOrientationEvent){
   else addEventListener("deviceorientation",onTilt);
 }
 
-/* Sao */
-(()=>{const sky=$("sky");for(let i=0;i<90;i++){const s=document.createElement("i"),z=1+rnd0()*2;
-  s.style.cssText=`left:${rnd0()*100}%;top:${rnd0()*62}%;width:${z}px;height:${z}px;--d:${2+rnd0()*4}s;animation-delay:-${rnd0()*5}s`;sky.appendChild(s)}})();
-layers.push({el:$("moon"),k:6});
-
-/* Rừng thông + dãy núi (xa → gần) */
+/* ===== CẢNH CÔNG VIÊN ĐÊM TUYẾT: cây, đèn đường, ghế đá, sương ===== */
 (()=>{
-  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  function pine(x,b,h,w){const n=5,R=[],L=[];
-    for(let i=1;i<=n;i++){const y=b-h+h*i/n,hw=w*i/n/2;R.push([x+hw,y]);L.unshift([x-hw,y]);if(i<n){R.push([x+hw*.5,y-h*.012]);L.unshift([x-hw*.5,y-h*.012])}}
-    return [[x,b-h],...R,...L].map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}
-  function mk(cls,inner,k){const w=document.createElement("div");w.innerHTML=`<svg class="lay ${cls}" viewBox="0 0 1000 500" preserveAspectRatio="none">${inner}</svg>`;const el=w.firstChild;layers.push({el,k});return el}
-  function trees(cls,count,hmin,hmax,edge,k){let t="";
-    for(let i=0;i<count;i++){const x=(edge?(rnd()<.5?rnd()*.2:.8+rnd()*.2):rnd())*1000,h=hmin+rnd()*(hmax-hmin);t+=`<polygon points="${pine(x,505,h,h*.6)}"/>`}
-    return mk(cls,t,k)}
-  let p="0,500";for(let x=0;x<=1000;x+=40)p+=` ${x},${330+rnd()*80-(x%120<40?35:0)}`;p+=" 1000,500";
-  const box=$("forest"),fog=$("fog");
-  box.insertBefore(mk("ridge",`<polygon points="${p}"/>`,4),fog);
-  box.insertBefore(trees("far",30,150,240,false,8),fog);
-  box.insertBefore(trees("mid",16,230,350,false,22),fog);
-  box.appendChild(trees("near",8,400,520,true,55));
+  const scene=$("scene");let bw=0,bh=0;
+  const mixc=sv=>`color-mix(in srgb,#030405 ${Math.round(Math.pow(Math.min(sv,1),.6)*100)}%,var(--fogc))`;
+  function build(){
+    const W=innerWidth,H=innerHeight,VX=W/2,VY=H*.5;bw=W;bh=H;
+    let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+    layers.length=0;scene.innerHTML="";
+    const add=(el,k)=>{scene.appendChild(el);if(k)layers.push({el,k});return el};
+    const lay=(inner,k)=>{const d=document.createElement("div");d.className="sl";d.innerHTML=inner;return add(d,k)};
+    const svg=(inner,k)=>lay(`<svg viewBox="-60 0 ${W+120} ${H}" preserveAspectRatio="none">${inner}</svg>`,k);
+    const tw=Math.max(W*.1,H*.045);
+    function tree(sv,side){
+      const x=VX+side*(W*.06+W*.4*sv),base=VY+H*.5*sv*1.02,h=H*1.2*sv,w=tw*sv+2,top=base-h,lean=side*-w*.2*rnd(),c=mixc(sv);
+      let t=`<path style="fill:${c}" d="M${x-w/2},${base+6}L${x-w*.34+lean},${top}L${x+w*.34+lean},${top}L${x+w/2},${base+6}Z"/>`;
+      if(sv>.28){const n=sv>.6?4:3;for(let i=0;i<n;i++){
+        const y0=base-h*(.42+rnd()*.38),len=W*(.1+.2*sv)*(.6+rnd()*.7),dir=-side;
+        t+=`<path style="stroke:${c}" fill="none" stroke-linecap="round" stroke-width="${Math.max(1.5,w*.13).toFixed(1)}" d="M${x},${y0}Q${x+dir*len*.5},${y0-len*.3*(.5+rnd())} ${x+dir*len},${y0-len*(.3+.3*rnd())}"/>`}}
+      return t}
+    const trees=list=>list.map(v=>tree(v*(.92+rnd()*.16),-1)+tree(v*(.92+rnd()*.16),1)).join("");
+
+    /* mặt đất tuyết + lối đi */
+    svg(`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop class="gs0" offset="0"/><stop class="gs1" offset="1"/></linearGradient>
+      <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop class="ps0" offset="0" stop-opacity=".75"/><stop class="ps1" offset="1" stop-opacity=".25"/></linearGradient></defs>
+      <rect x="-60" y="${VY}" width="${W+120}" height="${H-VY}" fill="url(#gg)"/>
+      <polygon points="${VX-W*.01},${VY} ${VX+W*.01},${VY} ${VX+W*.17},${H} ${VX-W*.17},${H}" fill="url(#gp)"/>`,3);
+    /* hàng cây xa */
+    svg(trees([.06,.09,.13,.18]),6);
+    /* sương mù trôi giữa các tầng */
+    [[36,24,42],[50,28,58],[62,22,74]].forEach(([t,h,d])=>{const f=document.createElement("i");f.className="fogb";
+      f.style.cssText=`top:${t}%;height:${h}%;--fd:${d}s`;add(f,0)});
+    /* đèn đường + quầng sáng */
+    let posts="",glows="";
+    [[.1,-1],[.16,1],[.24,-1],[.4,1],[.62,-1],[.95,1]].forEach(([s,sd],i)=>{
+      const x=VX+sd*(W*.045+W*.27*s),base=VY+H*.5*s,head=base-H*.72*s,r=W*.05+W*.13*s+10;
+      posts+=`<path style="stroke:${mixc(s)}" fill="none" stroke-width="${Math.max(1.5,W*.013*s).toFixed(1)}" d="M${x},${base}L${x},${head}"/>`
+           +`<rect x="${x-r*.1}" y="${head-r*.06}" width="${r*.2}" height="${r*.1}" rx="${r*.03}" style="fill:rgb(${"255,236,200"})"/>`;
+      glows+=`<i class="gl2" style="left:${x+60-r*1.2}px;top:${base-r*.28}px;width:${r*2.4}px;height:${r*.56}px"></i>`
+           +`<i class="glow" style="left:${x+60-r}px;top:${head-r}px;width:${r*2}px;height:${r*2}px;--fd:${3+rnd()*4}s;--fl:-${rnd()*5}s"></i>`});
+    lay(`<svg viewBox="-60 0 ${W+120} ${H}" preserveAspectRatio="none">${posts}</svg>${glows}`,14);
+    /* cây tầng giữa + gần */
+    svg(trees([.25,.34,.46]),24);
+    const bwid=Math.min(W*.55,300),u=bwid/100,c1=mixc(1);
+    svg(trees([.62,.82,1.05])+
+      `<g transform="translate(${W*.03} ${H*.955}) scale(${u})" style="fill:${c1}">
+        <polygon points="8,0 14,0 15,-30 9,-30"/><polygon points="84,0 90,0 91,-30 85,-30"/>
+        <polygon points="6,-30 11,-30 13,-68 8,-68"/><polygon points="88,-30 93,-30 95,-68 90,-68"/>
+        <polygon points="0,-30 100,-30 100,-38 0,-38"/>
+        <polygon points="3,-46 98,-46 99,-54 4,-54"/><polygon points="4,-58 99,-58 100,-66 5,-66"/>
+        <rect x="1" y="-43" width="98" height="6" rx="3" style="fill:#d5d9e0;opacity:.9"/>
+        <rect x="4" y="-69" width="94" height="4" rx="2" style="fill:#e6e9ef;opacity:.9"/></g>`,50);
+  }
+  build();
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==bw||Math.abs(innerHeight-bh)>140)build()},250)});
+  /* hạt nhiễu phim */
+  const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),d=g.createImageData(128,128);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+  g.putImageData(d,0,0);$("grain").style.backgroundImage=`url(${c.toDataURL()})`;
 })();
 
-/* Tinh thể tuyết 3D xoay (3 mặt phẳng cắt nhau) */
+/* ===== NHẠC GIÁNG SINH ===== */
+/* Mặc định: đàn hộp nhạc tự tạo bằng code, giai điệu dân gian (không dính bản quyền).
+   Muốn dùng file nhạc riêng: bỏ file .mp3 vào repo rồi điền tên, ví dụ "christmas.mp3" */
+const MUSIC_URL="";
 (()=>{
-  const flake='<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><use href="#flake"/></svg>';
-  [{l:"-6%",t:"12%",s:"clamp(130px,26vw,230px)",d:"26s",k:18},{r:"3%",t:"48%",s:"clamp(90px,16vw,150px)",d:"19s",k:30},{l:"58%",t:"4%",s:"clamp(60px,10vw,96px)",d:"14s",k:42}]
-  .forEach(c=>{const p=document.createElement("div");p.className="crp";
-    ["l","r"].forEach(a=>{if(c[a])p.style[a==="l"?"left":"right"]=c[a]});p.style.top=c.t;
-    p.innerHTML=`<div class="crw"><div class="cr" style="--s:${c.s};--d:${c.d}">${flake}${flake}${flake}</div></div>`;
-    $("crystals").appendChild(p);layers.push({el:p,k:c.k})});
+  const btn=$("mbtn"),txt=$("mtxt");
+  let ac,bus,on=false,started=false,songIdx=0,nextAt=0,audio;
+  const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const SONGS=[
+    {bpm:96,n:"E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4"},
+    {bpm:104,n:"D5:1 G5:1 G5:.5 A5:.5 G5:.5 F#5:.5 E5:1 E5:1 E5:1 A5:1 A5:.5 B5:.5 A5:.5 G5:.5 F#5:1 D5:1 D5:1 B5:1 B5:.5 C6:.5 B5:.5 A5:.5 G5:1 E5:1 D5:.5 D5:.5 E5:1 A5:1 F#5:1 G5:3"}
+  ];
+  function parse(str){return str.split(" ").map(t=>{const[p,b]=t.split(":"),m=/^([A-G])(#?)(\d)$/.exec(p);
+    return[12*(+m[3]+1)+SEMI[m[1]]+(m[2]?1:0),+b]})}
+  function init(){
+    ac=new(window.AudioContext||window.webkitAudioContext)();
+    bus=ac.createGain();const master=ac.createGain();master.gain.value=.5;bus.connect(master);master.connect(ac.destination);
+    const dl=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();
+    dl.delayTime.value=.34;fb.gain.value=.36;lp.type="lowpass";lp.frequency.value=2600;
+    bus.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(master);
+    setInterval(()=>{if(on&&ac.currentTime>nextAt-2.5)schedule()},400);
+  }
+  function note(m,t,d){const f=440*Math.pow(2,(m-69)/12),len=Math.max(.9,d*1.6);
+    [[1,.5],[2.01,.22],[4.1,.08]].forEach(([r,g])=>{const o=ac.createOscillator(),e=ac.createGain();
+      o.type="sine";o.frequency.value=f*r;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.006);
+      e.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(e);e.connect(bus);o.start(t);o.stop(t+len+.05)})}
+  function schedule(){
+    const s=SONGS[songIdx++%SONGS.length],sp=60/s.bpm;let t=Math.max(ac.currentTime,nextAt)+.15;
+    parse(s.n).forEach(([m,b])=>{note(m,t,b*sp);t+=b*sp});nextAt=t+1.8;
+  }
+  btn.addEventListener("click",()=>{
+    on=!on;
+    if(MUSIC_URL){if(!audio){audio=new Audio(MUSIC_URL);audio.loop=true;audio.volume=.6}on?audio.play().catch(()=>{}):audio.pause()}
+    else{if(!ac)init();if(on){ac.resume();if(!started){started=true;schedule()}}else ac.suspend()}
+    btn.setAttribute("aria-pressed",on);txt.textContent=on?"Đang phát":"Nhạc Giáng sinh";
+  });
 })();
 
-/* ===== TUYẾT 3D ===== */
+/* ===== TUYẾT 3D (tự giảm cấu hình nếu máy yếu) ===== */
 (()=>{
-  const cv=$("snow"),ctx=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);let W,H;
+  const mobile=innerWidth<760||(navigator.hardwareConcurrency||4)<=4;
+  const cv=$("snow"),ctx=cv.getContext("2d"),dpr=mobile?1:Math.min(devicePixelRatio||1,1.5);let W,H;
   function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener("resize",size);
   function sprite(soft){const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);
     r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(soft,"rgba(255,255,255,.85)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return c}
-  const sharp=sprite(.55),blur=sprite(.05),N=innerWidth<700?220:420,fl=[];
-  for(let i=0;i<N;i++)fl.push({x:rnd0(),y:rnd0(),z:Math.pow(rnd0(),1.6)*.95+.05,ph:rnd0()*6.28,sw:.3+rnd0()*.7});
-  fl.sort((a,b)=>a.z-b.z);
-  let last=performance.now();
+  const sharp=sprite(.55),blur=sprite(.05),fl=[];
+  function build(n){fl.length=0;for(let i=0;i<n;i++)fl.push({x:rnd0(),y:rnd0(),z:Math.pow(rnd0(),1.6)*.95+.05,ph:rnd0()*6.28,sw:.3+rnd0()*.7});fl.sort((a,b)=>a.z-b.z)}
+  build(mobile?100:240);
+  let last=performance.now(),frames=0,acc=0,checked=false,lx=9,ly=9;
   function loop(t){
-    const dt=Math.min(.05,(t-last)/1000);last=t;
+    if(document.hidden){last=t;requestAnimationFrame(loop);return}
+    const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;
+    if(!checked){frames++;if(frames>20)acc+=raw;
+      if(frames>110){checked=true;if(acc/90>.028){document.documentElement.classList.add("lite");build(45)}}}
     cam.x+=(cam.tx-cam.x)*.05;cam.y+=(cam.ty-cam.y)*.05;
-    layers.forEach(l=>l.el.style.transform=`translate3d(${-cam.x*l.k}px,${-cam.y*l.k*.25}px,0)`);
+    if(Math.abs(cam.x-lx)>.0005||Math.abs(cam.y-ly)>.0005){lx=cam.x;ly=cam.y;
+      layers.forEach(l=>l.el.style.transform=`translate3d(${-cam.x*l.k}px,${-cam.y*l.k*.25}px,0)`)}
     ctx.clearRect(0,0,W,H);const wind=Math.sin(t/3000)*.012+.006;
     for(const f of fl){
-      f.y+=dt*(.05+f.z*.16);f.ph+=dt*f.sw;f.x+=dt*(wind*f.z+Math.sin(f.ph)*.004);
+      f.y+=dt*(.035+f.z*.1);f.ph+=dt*f.sw;f.x+=dt*(wind*f.z+Math.sin(f.ph)*.004);
       if(f.y>1.03){f.y=-.03;f.x=rnd0()}
       const px=((((f.x-cam.x*.06*f.z)%1)+1)%1)*W,py=(f.y-cam.y*.03*f.z)*H,s=2+f.z*f.z*22;
       ctx.globalAlpha=f.z>.7?.5:.35+f.z*.6;ctx.drawImage(f.z>.7?blur:sharp,px-s/2,py-s/2,s,s);
@@ -326,7 +385,7 @@ layers.push({el:$("moon"),k:6});
 })();
 
 /* Thẻ nghiêng 3D */
-document.querySelectorAll(".card").forEach(c=>{
+if(!matchMedia("(hover:none)").matches&&innerWidth>760)document.querySelectorAll(".card").forEach(c=>{
   c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
     c.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});
   ["pointerleave","pointerup","pointercancel"].forEach(ev=>c.addEventListener(ev,()=>c.style.transform=""));
@@ -370,3 +429,4 @@ loadServer();setInterval(loadServer,CONFIG.refreshSeconds*1000);
 </script>
 </body>
 </html>
+
